@@ -37,11 +37,11 @@ No data files are included in this repo. To run the script, you'll need to provi
 Update the file paths and filenames in the config section near the top of the script to point to your own files.
  
 ## Exclusions you need to handle yourself
-This script does not hardcode any cancer-type or patient exclusions — that was specific to the original dataset it was built on. It automatically drops any cancer type that doesn't have at least `MIN_SAMPLES_PER_CONDITION` samples in **both** Normal and Tumor groups, so cancer types with no matched normal/tumor samples are already excluded for you.
+This script does not hardcode any cancer-type or patient exclusions, that was specific to the original dataset it was built on. It automatically drops any cancer type that doesn't have at least `MIN_SAMPLES_PER_CONDITION` samples in **both** Normal and Tumor groups, so cancer types with no matched normal/tumor samples are already excluded for you.
  
 What it does *not* do automatically:
 - **Metastatic samples.** For BRCA specifically, only `Primary_Tumor` samples are counted as "Tumor" (Metastatic/Recurrent samples are excluded). For every other cancer type, any non-Normal sample is treated as Tumor, which means Metastatic samples get counted as Tumor unless you change this. If your dataset has cancer types where you don't want Metastatic samples included, either filter them out of your input file before running the script, or edit the `classify_other()` function to exclude them explicitly.
-- **Ambiguous/duplicate patients.** The script flags BRCA patients with more than one sample (e.g. a patient with both a Metastatic and a Primary_Tumor sample) and writes them to `BRCA_patient_duplicates_report.csv`. Review that report after a first run — if any of those patients should be excluded from your analysis, add your own filter for their patient IDs before the metadata is finalized (right after the duplicate report is written, in STEP 3).
+- **Ambiguous/duplicate patients.** The script flags BRCA patients with more than one sample (e.g. a patient with both a Metastatic and a Primary_Tumor sample) and writes them to `BRCA_patient_duplicates_report.csv`. Review that report after a first run, if any of those patients should be excluded from your analysis, add your own filter for their patient IDs before the metadata is finalized (right after the duplicate report is written, in STEP 3).
 
 ## Usage
 Set `rna_dir`, `path_genelist`, and `path_out_dir` in the config section near the top of the script to your own paths, then run:
